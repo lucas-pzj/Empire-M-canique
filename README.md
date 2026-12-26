@@ -1,1 +1,22 @@
-# Empire-M-canique
+# 🔧 Empire Mécanique
+
+Jeu de gestion et de simulation de vie, au tour par tour (un tour = un mois). Septième de la série après Empire Bancaire, Empire Fast-Food, Empire Clandestin, Empire Platine, Empire MMA et Empire Sape.
+Pars d'une clé de 10 et d'un bruit bizarre, et va jusqu'à la cité de l'automobile. Quatre départs (apprenti en garage, mécano au black, héritier du garage, acheteur-revendeur) et une bande avec son caractère, sa mémoire et ses rancunes.
+
+**L'atelier, 100 % gestion** : tarifs, provenance des pièces, spécialité, matériel, mécanos. Et chaque mois, des cas avec une histoire : qui s'en occupe, et comment.
+
+**Le parc** : petites annonces, enchères, casse, granges. Tu négocies en direct, tu retapes, tu revends. Attention aux vices cachés.
+
+**La préparation** : jantes, hauteur, ailerons, moteur, motifs, 18 couleurs. Tout se voit sur la voiture. Ensuite, les rassemblements, jusqu'à Tokyo. Facultatif.
+
+**La concession** : 14 vraies marques à distribuer, des objectifs, des marges. Puis les réseaux et les constructeurs à racheter.
+
+**Autour** : du box de parking à la cité de l'auto, 22 villes, un rival, une taupe, la famille, l'amour, les magouilles et leurs conséquences. Aucun scénario imposé.
+
+**Trois niveaux de difficulté**, à changer quand on veut.
+
+**Relié aux autres Empire** : onglet Business, « L'univers partagé ». Si tu joues dans le même navigateur, tes parties sont trouvées toutes seules, sinon colle un code de sauvegarde.
+
+Jouer : ouvre `index.html` (ou la page GitHub Pages). Sauvegarde automatique dans le navigateur, 3 emplacements + code de sauvegarde.
+
+C'est une fiction : les personnes, les prix et les histoires sont inventés. Jeu de fan, sans lien avec les enseignes, les constructeurs et les marques cités : leurs noms servent de décor, sans leurs logos, les voitures sont des silhouettes génériques, et aucune marque ne fait quoi que ce soit de louche ici.
