@@ -3,6 +3,8 @@
 Jeu de gestion et de simulation de vie, au tour par tour (un tour = un mois). Septième de la série après Empire Bancaire, Empire Fast-Food, Empire Clandestin, Empire Platine, Empire MMA et Empire Sape.
 Pars d'une clé de 10 et d'un bruit bizarre, et va jusqu'à la cité de l'automobile. Quatre départs (apprenti en garage, mécano au black, héritier du garage, acheteur-revendeur) et une bande avec son caractère, sa mémoire et ses rancunes.
 
+**La carrière d'apprenti, à part entière** : le CFA et ses examens (CAP, bac pro, BTS), un chef, six collègues qui se souviennent, une rivale, cinq savoir-faire, les Olympiades des métiers. Le métier change à chaque étage : réparer, faire le planning, diriger un centre, puis une région, puis le siège, jusqu'au fauteuil de PDG. Et une vraie reconversion si tu veux monter ton garage.
+
 **L'atelier, 100 % gestion** : tarifs, provenance des pièces, spécialité, matériel, mécanos. Et chaque mois, des cas avec une histoire : qui s'en occupe, et comment.
 
 **Le parc** : petites annonces, enchères, casse, granges. Tu négocies en direct, tu retapes, tu revends. Attention aux vices cachés.

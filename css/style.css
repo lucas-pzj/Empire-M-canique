@@ -183,3 +183,8 @@ body.lock #toast{bottom:auto;top:calc(12px + env(safe-area-inset-top,0px))}html.
 .atg.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.ats.atcar{flex-direction:column;align-items:center;gap:0}.atcar svg{flex:1;min-height:0;width:100%;display:block}.atcar p{margin:0 0 4px;color:#fff;opacity:.92;font-size:14.5px}
 .choices .wpic .gp{width:92px;flex:none}
 @media (max-width:380px){.lrow .gp{width:74px}.lotb .gp{width:118px}}
+/* ---------- La carrière de salarié ---------- */
+.ech{display:grid;gap:4px}.ech>div{display:flex;align-items:center;gap:11px;padding:6px 10px;border-radius:12px;color:var(--mut)}.ech>div>i{width:34px;height:22px;display:grid;place-items:center;font-style:normal;font-weight:700;color:var(--ok);flex:none}.ech span{flex:1}.ech b{display:block;font-size:15.5px;font-weight:600;line-height:1.25}.ech small{font-size:13px}.ech .on{background:var(--card2);border:1px solid var(--hd);color:var(--ink)}
+.nd{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}.nd i{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700;flex:none}.nd.ok i{background:var(--ok);border-color:var(--ok);color:var(--card)}.nd span{flex:1}.nd b{font-weight:600;white-space:nowrap}.nd+.acts{margin-top:12px}
+.plr{padding:0 0 10px;margin-bottom:10px;border-bottom:1px solid var(--line)}.plr .chips.cw{gap:6px;margin:8px 0 0}.plr .chips button{padding:7px 12px;min-height:44px}
+.card .stepr{margin:0 0 8px}.stepr .t{flex:1;text-align:left}.stepr .t b{display:block;font:600 15.5px/1.25 Barlow,sans-serif}.stepr .t small{display:block;font-size:13px;line-height:1.3;color:var(--mut)}.cfw{position:relative;height:0}

@@ -28,10 +28,10 @@ const ACT = {
 };
 const lowV = () => S.shops.slice().sort((a, b) => a.vit - b.vit || b.k - a.k)[0] || null;
 // les touches de l'accueil, selon ce que tu es devenu
-function homeKeys() {
+let homeKeys = function () {
   const L = []; if (S.job) L.push('zele'); if (S.shops.length) L.push('tenir', 'ranger'); L.push('chercher'); if (!S.shops.length || topShop() < 2) L.push('depan'); L.push('post', 'rest'); if (S.brand && meetC().length) L.push('meet'); if (S.shops.length || S.cash > 3000) L.push('local'); if (capCL() > 0) L.push('recrut'); if (S.fans > 700) L.push('spon'); L.push('depan'); if (poorB()) L.push('boulot'); if (!S.job && !realShop() && S.cash < 6000) L.push('cv');
   const U = L.filter((k, i) => L.indexOf(k) === i); return [U.slice(0, 6), U.slice(6)];
-}
+};
 function doAct(k) { const a = ACT[k]; if (!a) return; const n = a.no(); if (n) return n; return a.go(); }
 
 // ---------- L'argent des autres ----------

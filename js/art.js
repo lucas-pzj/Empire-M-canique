@@ -143,7 +143,8 @@ const LOOKS = [
   ['h', {sk: 3, fa: 0, hr: 'boucle', hc: 'brun', br: 'non', gl: 'soleil', top: 'tee', tc: '#f0f2f7', ch: 'maille'}], ['f', {sk: 2, fa: 2, hr: 'vagues', hc: 'noir', br: 'non', gl: 'non', top: 'doudoune', tc: '#d64f8f', ch: 'perles', er: 1}],
   ['h', {sk: 5, fa: 3, hr: 'dreads', hc: 'noir', br: 'non', gl: 'non', top: 'survet', tc: '#1f9a62', ch: 'fine', er: 1}], ['f', {sk: 4, fa: 1, hr: 'macarons', hc: 'noir', br: 'non', gl: 'non', top: 'fourrure', tc: '#b9d4ff', ch: 'fine', er: 2}]
 ];
-const meP = () => { const l = LOOKS[S ? S.look : 0] || LOOKS[0]; return {id: 'me', b: S ? S.name : 'Toi', g: l[0], age: S ? S.age : 24, mood: S ? S.happy : 70, fat: S ? S.stress * 0.9 : 0, lk: l[1]}; };
+const meW = lk => { if (!appOn()) return lk; const p = phO(); return p >= 4 ? Object.assign({}, lk, {top: 'blazer', tc: p >= 6 ? '#26303f' : ENS[S.job.b].c}) : lk; };
+const meP = () => { const l = LOOKS[S ? S.look : 0] || LOOKS[0]; return {id: 'me', b: S ? S.name : 'Toi', g: l[0], age: S ? S.age : 24, mood: S ? S.happy : 70, fat: S ? S.stress * 0.9 : 0, lk: meW(l[1])}; };
 // un visage tiré au hasard, mais toujours le même pour la même graine
 function rndLook(seed, g, age) {
   const r = rng('lk' + seed), p1 = a => a[Math.floor(r() * a.length)], f = g === 'f', old = age > 52;
