@@ -1,4 +1,6 @@
 'use strict';
+// pour la famille, un commerce de voitures est une affaire à soi
+{ const H8 = FAM8._H, o8 = H8 && H8.own, g8 = H8 && H8.org; if (o8) { H8.own = () => revOn() || o8(); H8.org = () => revOn() ? S.nm : g8 ? g8() : ''; } }
 // ===================== DÉMARRAGE, CLOUD, RECHARGEMENT =====================
 window.addEventListener('error', e => { try { toast('Oups : ' + (e.message || 'erreur inconnue')); } catch (x) {} });
 document.getElementById('metaux').innerHTML = METALS;
