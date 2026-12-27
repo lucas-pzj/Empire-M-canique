@@ -9,6 +9,8 @@ Pars d'une clé de 10 et d'un bruit bizarre, et va jusqu'à la cité de l'automo
 
 **La carrière d'héritier, à part entière** : un daron à la retraite qui passe tous les jours, une sœur et un oncle qui ont des parts et qui votent, une banque, un groupe qui veut tout raser. Huit coins du garage à restaurer ou à moderniser, un par un, et ça se voit dans le décor. Dix habitués avec leur histoire, huit leçons, et une voiture grise sous une bâche.
 
+**La carrière d'acheteur-revendeur, à part entière** : seize acheteurs qui ne disent jamais ce qu'ils cherchent, un essai où il faut les lire, et un prix à défendre. Chaque défaut trouvé, tu le dis ou tu le caches, et ça revient plus tard. Des enchères contre cinq rivaux qui ont chacun un tic, des lots sous bâche, l'import de quatre pays, une cote qui bouge tous les mois, et une vente du siècle.
+
 **L'atelier, 100 % gestion** : tarifs, provenance des pièces, spécialité, matériel, mécanos. Et chaque mois, des cas avec une histoire : qui s'en occupe, et comment.
 
 **Le parc** : petites annonces, enchères, casse, granges. Tu négocies en direct, tu retapes, tu revends. Attention aux vices cachés.
