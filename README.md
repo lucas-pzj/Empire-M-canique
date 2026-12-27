@@ -5,6 +5,8 @@ Pars d'une clé de 10 et d'un bruit bizarre, et va jusqu'à la cité de l'automo
 
 **La carrière d'apprenti, à part entière** : le CFA et ses examens (CAP, bac pro, BTS), un chef, six collègues qui se souviennent, une rivale, cinq savoir-faire, les Olympiades des métiers. Le métier change à chaque étage : réparer, faire le planning, diriger un centre, puis une région, puis le siège, jusqu'au fauteuil de PDG. Et une vraie reconversion si tu veux monter ton garage.
 
+**La carrière du mécano au black, à part entière** : le box 14 et ceux qui toquent, quatre bâtiments à se mettre dans la poche, des nuits de dépannage sur une carte avec des appels qui n'attendent pas, huit grandes rencontres, et quatre personnes qui te mettent la pression (un inspecteur, un caïd à bégonias, un garagiste jaloux, un voisin à jumelles). Tu travailles au noir ou tu déclares, tu changes quand tu veux, et il y a deux sommets : la lumière de la ville, ou son ombre.
+
 **L'atelier, 100 % gestion** : tarifs, provenance des pièces, spécialité, matériel, mécanos. Et chaque mois, des cas avec une histoire : qui s'en occupe, et comment.
 
 **Le parc** : petites annonces, enchères, casse, granges. Tu négocies en direct, tu retapes, tu revends. Attention aux vices cachés.

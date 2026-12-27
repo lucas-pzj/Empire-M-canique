@@ -104,10 +104,10 @@ function baseState(o) {
 function newGame(o) {
   baseState(o);
   if (o.start === 'a') { S.age = 18; S.cash = 520; S.sk.meca = 24; S.job = {b: o.ens || 'norauto', g: 0, perf: 42, t0: 0, w: 0}; S.pros = [mkProspect({lvl: 0, star: 1})]; logm('Un bleu trop grand, et ton prénom cousu dessus. Il manque une lettre. Bienvenue chez ' + ENS[S.job.b].n + ', ' + aV(S.city) + '.'); }
-  else if (o.start === 'n') { S.age = 22; S.cash = 740; S.sk.meca = 40; S.sk.reseau = 16; S.shops.push(mkShop(0, S.city, {vit: 34, prop: 52})); S.pros = [mkProspect({lvl: 0, star: 1})]; logm('Un box, une ampoule, une caisse à outils héritée d’un oncle. Toute la cité a déjà ton numéro ' + aV(S.city) + '.'); }
+  else if (o.start === 'n') { S.age = 22; S.cash = 740; S.sk.meca = 34; S.sk.reseau = 16; logm('Un box, une ampoule, une caisse à outils héritée d’un oncle. Toute la cité a déjà ton numéro ' + aV(S.city) + '.'); }
   else if (o.start === 'h') { S.age = 27; S.cash = 4200; S.resp = 22; S.sk.gestion = 24; S.sk.meca = 26; S.shops.push(mkShop(1, S.city, {vit: 14, prop: 36, eq: ['pneu'], t0: -1})); mkDebt(18600, 0.043, 60, 'la banque de ton père'); S.crew.push(crewize(mkStar('gege'), {rel: 60, role: 'meca', at: S.shops[0].id, pay: 1650})); S.flags.s_gege = 1; S.parc.push(mkCar('laguna', {et: 18, c1: 'gris', t: 0, pr: 0, px: 1})); logm('Ton père t’a laissé les clés du garage, une dette, Gégé, et une voiture grise que personne n’est jamais venu rechercher.'); }
   else { S.age = 23; S.cash = 2600; S.sk.vente = 36; S.sk.meca = 22; S.parc.push(mkCar(pick(['twingo', 'clio2', 'p206', 'punto', 'saxo']), {et: ri(40, 52), t: 0, pr: 700, px: 1})); S.pros = [mkProspect({lvl: 0, star: 1})]; logm('Une première voiture garée devant chez ta mère, un aspirateur, et une annonce avec trois fautes. Les affaires commencent.'); }
-  if (o.start === 'a') { S.pros = []; initApp(); } S.wk = wkM(); S.cashStart = S.cash; mkMonth(); locMonth(); dosMonth(); S.news = {d: dateStr(), t: pick(NEWS0)}; S.hist.cash.push(Math.round(S.cash)); S.hist.fans.push(S.fans); firstSms(); feedStart(); return S;
+  if (o.start === 'a') { S.pros = []; initApp(); } if (o.start === 'n') initNoir(); S.wk = wkM(); S.cashStart = S.cash; mkMonth(); locMonth(); dosMonth(); S.news = {d: dateStr(), t: pick(NEWS0)}; S.hist.cash.push(Math.round(S.cash)); S.hist.fans.push(S.fans); firstSms(); feedStart(); return S;
 }
 
 // ---------- Trois niveaux, à changer quand on veut ----------
@@ -125,7 +125,7 @@ function ensure(o) {
   const d = {mk: [], dos: [], dseen: [], loc: [], acc: {}, links: {}, deal: {}, goal: {}, sms: [], feed: [], log: [], ach: {}, flags: {}, seen: {}, stat: {}, mon: {}, used: {}, hist: {cash: [], fans: [], ca: []}, crew: [], pros: [], out: [], rch: [], kids: [], spons: []};
   for (const k in d) { if (o[k] == null) o[k] = d[k]; else if (typeof d[k] === 'object' && !Array.isArray(d[k])) o[k] = Object.assign({}, d[k], o[k]); }
   if (o.wk == null) o.wk = 4; if (o.diff == null) o.diff = 1; if (o.occ == null) o.occ = 0; if (o.prt == null) o.prt = 1; if (o.louche == null) o.louche = 0; if (o.pol == null) o.pol = 0; if (!o.nm) o.nm = 'Garage'; if (!o.gid) o.gid = 'p' + hsh(o.name + o.sur + o.start);
-  if (!o.tr) { const s = S; S = o; newTrend(); S = s; } if (o.met == null && o.start === 'a' && o.job && !o.shops.length && !o.parc.length && !o.crew.length && !o.brand || o.met === 'app' && !o.col) { const s = S; S = o; if (o.job) { o.gk = null; initApp(); o.tab = 'home'; } S = s; } return o;
+  if (!o.tr) { const s = S; S = o; newTrend(); S = s; } if (o.met == null && o.start === 'n' && !o.job && o.shops.length === 1 && !o.shops[0].k && !o.parc.length && !o.crew.length && !o.brand || o.met === 'noir' && !o.nr) { const s = S; S = o; o.shops = []; o.tab = 'home'; initNoir(); S = s; } if (o.met == null && o.start === 'a' && o.job && !o.shops.length && !o.parc.length && !o.crew.length && !o.brand || o.met === 'app' && !o.col) { const s = S; S = o; if (o.job) { o.gk = null; initApp(); o.tab = 'home'; } S = s; } return o;
 }
 
 // ---------- Sauvegardes (navigateur + compte) ----------
@@ -133,7 +133,7 @@ const SKEY = n => 'empire-mecanique-slot-' + n, SLOTKEY = 'empire-mecanique-slot
 // En ligne : une copie par emplacement, jamais écrite tant qu'on n'a pas réussi à lire ce qui s'y trouve déjà.
 const CLOUD = {db: null, id: null, state: 'off', timer: null, tslot: 0, saves: {}, ok: {}, busy: {}, next: {}, last: {}, wiped: {}, s0: 0};
 try { SLOT = Math.min(NSLOT, Math.max(1, +localStorage.getItem(SLOTKEY) || 1)); } catch (e) {}
-function statusOf(o) { const E = o.job && ENS[o.job.b], T = o.shops.length ? Math.max(...o.shops.map(s => s.k)) : -1; return o.shops.length > 1 ? o.nm + ', ' + plur(o.shops.length, 'adresse') : o.shops.length ? o.nm + ', ' + SH[T].s.toLowerCase() : E ? E.g[o.job.g].split('|')[o.g === 'f' && E.g[o.job.g].includes('|') ? 1 : 0] + ' chez ' + E.n : 'Achat-revente, ' + plur(o.parc.length, 'voiture'); }
+function statusOf(o) { if (o.met === 'noir' && o.nr) { const s = S; S = o; let r = 'Mécano au black'; try { r = nrT(); } catch (e) {} S = s; return r; } const E = o.job && ENS[o.job.b], T = o.shops.length ? Math.max(...o.shops.map(s => s.k)) : -1; return o.shops.length > 1 ? o.nm + ', ' + plur(o.shops.length, 'adresse') : o.shops.length ? o.nm + ', ' + SH[T].s.toLowerCase() : E ? E.g[o.job.g].split('|')[o.g === 'f' && E.g[o.job.g].includes('|') ? 1 : 0] + ' chez ' + E.n : 'Achat-revente, ' + plur(o.parc.length, 'voiture'); }
 function summary(o) { if (!o) return null; return {name: o.name + ' ' + o.sur, age: o.age, date: cap1(MOIS[o.m]) + ' ' + o.y, cash: o.cash, st: statusOf(o), savedAt: o.savedAt || 0, over: !!o.over}; }
 function localRead(n) { try { const t = localStorage.getItem(SKEY(n)); return t ? ensure(JSON.parse(t)) : null; } catch (e) { return null; } }
 function readSlot(n) { const a = localRead(n), b = CLOUD.saves[n] || null; if (a && b) return (b.savedAt || 0) > (a.savedAt || 0) ? b : a; return a || b; }
