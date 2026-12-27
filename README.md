@@ -7,6 +7,8 @@ Pars d'une clé de 10 et d'un bruit bizarre, et va jusqu'à la cité de l'automo
 
 **La carrière du mécano au black, à part entière** : le box 14 et ceux qui toquent, quatre bâtiments à se mettre dans la poche, des nuits de dépannage sur une carte avec des appels qui n'attendent pas, huit grandes rencontres, et quatre personnes qui te mettent la pression (un inspecteur, un caïd à bégonias, un garagiste jaloux, un voisin à jumelles). Tu travailles au noir ou tu déclares, tu changes quand tu veux, et il y a deux sommets : la lumière de la ville, ou son ombre.
 
+**La carrière d'héritier, à part entière** : un daron à la retraite qui passe tous les jours, une sœur et un oncle qui ont des parts et qui votent, une banque, un groupe qui veut tout raser. Huit coins du garage à restaurer ou à moderniser, un par un, et ça se voit dans le décor. Dix habitués avec leur histoire, huit leçons, et une voiture grise sous une bâche.
+
 **L'atelier, 100 % gestion** : tarifs, provenance des pièces, spécialité, matériel, mécanos. Et chaque mois, des cas avec une histoire : qui s'en occupe, et comment.
 
 **Le parc** : petites annonces, enchères, casse, granges. Tu négocies en direct, tu retapes, tu revends. Attention aux vices cachés.

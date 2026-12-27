@@ -24,7 +24,7 @@ function laveModal() {
 }
 // ---------- Chaque mois ----------
 function nightMonth(R) {
-  if (S.met === 'noir') return noirMonth(R);
+  if (S.met === 'noir') return noirMonth(R); if (S.met === 'herit') return heritMonth(R);
   S.flags.casm = S.flags.caso = null; if (S.flags.trkc && !R.ev) { const n = S.flags.trkc; S.flags.trkc = null; R.ev = 1; pushModal(trkModal(n)); return; }
   if (S.flags.ctb != null && S.t - S.flags.ctb >= 1 && !R.ev && chance(0.16)) { S.flags.ctb = null; R.ev = 1; pushModal(accModal2()); return; }
   if (S.parc.some(c => c.vol) && !R.ev && since('volx') > 4 && chance(0.13 + S.louche / 700)) { S.seen.volx = S.t; R.ev = 1; pushModal(volModal()); return; }

@@ -78,7 +78,7 @@ const DOS = [
 ];
 const dosWho = d => S.crew.find(p => p.id === d.who && !(p.off > 0)), dosPay = d => rd2(d.p * (1 + topShop() * 0.35));
 function dosMonth() {
-  S.dos = (S.dos || []).filter(d => !d.done && S.t - d.t < 2); if (S.met === 'noir') { S.dos = []; return; } if (!S.shops.length && S.start !== 'n') return; const n = Math.min(4, S.shops.length ? 2 + (topShop() > 1 ? 1 : 0) : 1), sn = S.dseen = S.dseen || [];
+  S.dos = (S.dos || []).filter(d => !d.done && S.t - d.t < 2); if (S.met === 'noir' || S.met === 'herit') { S.dos = []; return; } if (!S.shops.length && S.start !== 'n') return; const n = Math.min(4, S.shops.length ? 2 + (topShop() > 1 ? 1 : 0) : 1), sn = S.dseen = S.dseen || [];
   while (S.dos.length < n) { let P = DOS.filter(d => !sn.includes(d.k) && !S.dos.some(x => x.k === d.k)); if (!P.length) { S.dseen = sn.splice(-4); P = DOS.filter(d => !S.dos.some(x => x.k === d.k)); if (!P.length) break; } const d = pick(P); S.dseen.push(d.k); const g = chance(0.5) ? 'h' : 'f'; S.dos.push({id: uid(), k: d.k, g, t: S.t, dif: ri(28, 74), p: ri(170, 330) * (d.w || 1), car: slimC(mkCar(d.k === 'heritage' ? pick(['deuch', 'r4', 'ds', 'p504']) : d.k === 'elec' ? 'model3' : d.k === 'police' ? 'laguna' : d.k === 'taxi' ? 'serie3' : d.k === 'camping' ? 'kangoo' : pick(MDK.slice(0, 22)), {et: ri(26, 66)}))}); }
 }
 const slimC = c => ({id: c.id, m: c.m, y: c.y, et: c.et, c1: c.c1, km: c.km});
