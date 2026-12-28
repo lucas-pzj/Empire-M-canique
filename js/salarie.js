@@ -68,15 +68,14 @@ function phInit() { const p = phO(); if (p === 3 && !S.pl) plMonth(); if (p === 
 const mkDir = s => { const p = mkCrew({id: 'dir' + S.gid + s, q: 50, age: 32 + hsh(s) % 24}); return {id: p.id, n: p.n, b: p.b, g: p.g, age: p.age, tr: p.tr, lk: Object.assign(p.lk, {top: 'polo', tc: '#26303f'}), mood: 58}; };
 
 // ---------- Ce qu'il faut pour l'étage du dessus ----------
-const mGr = () => S.t - S.job.lp;   // mois dans le poste
 function needs() {
-  const j = S.job, p = phO(), n = phO(j.g + 1), L = [], add = (t, v, m, tx) => L.push([t, v, m, tx]); if (j.g >= jobTop(j)) return L;
+  const j = S.job, p = phO(), n = phO(j.g + 1), L = [], add = (t, v, m, tx) => L.push([t, v, m, tx]); if (j.g >= jobTop(j)) return L; const cd = () => add('Coups d’éclat', MONTS.m.faits(), MONTS.m.need());
   if (p === 0) { add('Avoir ton CAP', hasD('cap') ? 1 : 0, 1); add('Ta note', j.perf, 45); return L; }
-  if (p < 6) add('Ta note', j.perf, [0, 52, 58, 62, 64, 64][p]); const bac = hasD('bac'), bts = hasD('bts');
-  if (p === 1) { add('Mois dans le poste', mGr(), bac ? 5 : 9); add('Deux savoir-faire à 32', SPEK.filter(k => S.spe[k] >= 32).length, 2); } if (p === 2) { add('Une spécialité certifiée', S.spc ? 1 : 0, 1); add(bac ? 'Mois dans le poste' : 'Mois dans le poste (moins avec un bac pro)', mGr(), bac ? 8 : 20); }
-  if (p === 3) { if (n === 3) add('Mois dans le poste', mGr(), 6); else { add(bts ? 'Mois dans le poste' : 'Mois dans le poste (moins avec un BTS)', mGr(), bts ? 8 : 22); add('Gestion', S.sk.gestion, 36); } }
-  if (p === 4) { add('Un centre à 62, trois mois de suite', S.ctr ? S.ctr.st : 0, 3); add('Mois dans le poste', mGr(), 9); add('Réseau', S.sk.reseau, 30); } if (p === 5) { add('Moyenne de ta région', S.reg ? avg(S.reg.c.map(c => c.s)) : 0, 62); add('Mois dans le poste', mGr(), 9); add('Réseau', S.sk.reseau, 42); }
-  if (p === 6) { add('Actionnaires', S.sg.act, 45); add('Salariés', S.sg.sal, 45); add('Clients', S.sg.cli, 45); add('Mois dans le poste', mGr(), 7); } if (p === 7) { add('Voix au conseil', votN(), 4); add('Mois dans le poste', mGr(), 8); } return L;
+  if (p < 6) add('Ta note', j.perf, [0, 52, 58, 62, 64, 64][p]);
+  if (p === 1) { cd(); add('Deux savoir-faire à 32', SPEK.filter(k => S.spe[k] >= 32).length, 2); } if (p === 2) { add('Une spécialité certifiée', S.spc ? 1 : 0, 1); cd(); }
+  if (p === 3) { if (n === 3) cd(); else { cd(); add('Gestion', S.sk.gestion, 36); } }
+  if (p === 4) { add('Un centre à 62, trois mois de suite', S.ctr ? S.ctr.st : 0, 3); cd(); add('Réseau', S.sk.reseau, 30); } if (p === 5) { add('Moyenne de ta région', S.reg ? avg(S.reg.c.map(c => c.s)) : 0, 62); cd(); add('Réseau', S.sk.reseau, 42); }
+  if (p === 6) { add('Actionnaires', S.sg.act, 45); add('Salariés', S.sg.sal, 45); add('Clients', S.sg.cli, 45); cd(); } if (p === 7) { add('Voix au conseil', votN(), 4); cd(); } return L;
 }
 const ready = () => { const L = needs(); return L.length > 0 && L.every(x => x[1] >= x[2]); };
 function upGrade() { const j = S.job, p0 = phO(); j.g++; j.lp = S.t; j.perf = clamp(j.perf - 12); stat('promo'); const p = phO(); if (p >= 3) ach('boss'); if (p >= 4) ach('direc'); if (p >= 6) ach('siege'); if (p === 8) ach('pdg'); if (p !== 3) S.pl = null; S.ctr = S.reg = null; if (p >= 3) { S.ors = []; } if (p !== p0) S.chr = clamp(40 + S.sk.vente / 8); S.flags.noCa = 0; phInit(); if (S.cfa && p >= 6) S.cfa = null; logm('Promotion : ' + jobN(j).toLowerCase() + ' chez ' + ENS[j.b].n + '.'); }
@@ -203,6 +202,7 @@ function appMonth(R) {
   for (const c of S.col) { if (c.off > 0) c.off--; c.fat = clamp(c.fat - 9); c.mood = clamp(c.mood + (58 - c.mood) * 0.12 + rnd(-3, 3)); c.rel = clamp(c.rel + (46 + memSum(c) * 0.4 - c.rel) * 0.04); if (c.rel >= 95) ach('fam'); }
   if (p === 4) ctrMonth(R); if (p === 5) regMonth(); if (p >= 6) sgMonth(R);
   if (p < 6 && j.perf < 14 && S.t - j.lp > 2 && !R.ev) { R.ev = 1; pushModal(blameModal()); }
+  const mq = !R.ev && MONTS.m.tour(); if (mq) { R.ev = 1; pushModal(mq); }
 }
 function appTick() { if (!appOn()) return; if (phO() < 3) orMonth(); if (phO() === 3 && !S.pl) plMonth(); if (phO() >= 6) cdMonth(); if (S.cfa && S.t >= S.cfa.ex) S.flags.exam = 1; }
 const blameModal = () => { const c = CHEF(); return {who2: c, cat: 'bad', md: 18, title: 'Le petit bureau sans fenêtre', text: bub(c, '« On ne va pas se mentir. » Un silence. « Enfin, on pourrait. Mais ce serait plus long. »'), choices: [{l: 'Demander un mois', s: 'Et le tenir', f: () => { if (chance(0.45 + chRel() / 160)) { S.job.perf = 34; return {who2: c, title: 'Un mois', res: ok('« Un mois. Et arrive avant moi. » Tu es {arrivé|arrivée} avant le bâtiment.', {stress: 6})}; } return fired2(); }}, {l: 'Reconnaître, et demander à redescendre d’un étage', s: 'Reprendre les bases', dis: S.job.g < 2 ? 'Il n’y a pas d’étage en dessous' : false, f: () => { S.job.g--; S.job.lp = S.t; S.job.perf = 46; S.pl = S.ctr = S.reg = null; if (phO() < 3) orMonth(); phInit(); return {who2: CHEF(), title: jobN(S.job), res: ok('« Ça demande du cran, de redescendre. » Le bleu te va toujours. Il avait gardé la forme.', {happy: -6, stress: -12, resp: 3})}; }}, {l: 'Rendre le bleu', s: 'Et chercher ailleurs', f: () => fired2()}]}; };
